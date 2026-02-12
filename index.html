@@ -12,9 +12,12 @@ body{color:#333;line-height:1.6;background:#fff;}
 a{text-decoration:none;transition:.3s;}
 img,video{max-width:100%;border-radius:12px;}
 header{position:fixed;top:0;width:100%;z-index:100;background:rgba(255,255,255,0.95);box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+.header-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:15px 20px;}
+header nav{display:flex;align-items:center;gap:5px;}
 header nav a{margin:0 10px;color:#333;font-weight:700;}
 header nav a:hover{color:#ff4d4d;}
 header .langs a{margin:0 5px;font-size:1.2rem;}
+.hamburger{display:none;background:none;border:none;font-size:1.8rem;cursor:pointer;color:#333;padding:5px;}
 section{padding:80px 20px;}
 .container{max-width:1200px;margin:0 auto;}
 .section-title{text-align:center;margin-bottom:60px;}
@@ -88,22 +91,6 @@ section{padding:80px 20px;}
   max-width: 400px;
   border-radius: 12px;
   object-fit: cover;
-}
-
-@media(max-width:768px) {
-  #hero .hero-overlay h1 {
-    font-size: 1.8rem;
-  }
-  #hero .hero-overlay p {
-    font-size: 1rem;
-  }
-  #hero-images {
-    flex-direction: column;
-    align-items: center;
-  }
-  #hero-images img {
-    max-width: 100%;
-  }
 }
 
 /* Om mig */
@@ -250,7 +237,8 @@ section{padding:80px 20px;}
 
 /* Online coaching */
 #online-coaching{background:#f9f9f9;text-align:center;}
-#online-coaching iframe{border-radius:12px;margin:20px auto;}
+.video-wrapper{position:relative;width:100%;max-width:900px;margin:20px auto;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;}
+.video-wrapper iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:12px;}
 #online-coaching p{font-size:1.1rem;color:#555;max-width:700px;margin:20px auto 0;}
 #online-coaching .cta a{background:#ff4d4d;color:white;padding:15px 30px;border-radius:8px;font-weight:700;display:inline-block;margin-top:20px;}
 #online-coaching .cta a:hover{opacity:.9;}
@@ -270,11 +258,106 @@ section{padding:80px 20px;}
 footer{text-align:center;padding:30px 20px;background:#222;color:white;}
 footer a{color:#ff4d4d;margin:0 10px;}
 
+/* Mobile: small screens */
 @media(max-width:768px){
+  /* Hamburger menu */
+  .hamburger{display:block;}
+  header nav{
+    display:none;
+    flex-direction:column;
+    position:absolute;
+    top:100%;
+    left:0;
+    width:100%;
+    background:rgba(255,255,255,0.98);
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    padding:10px 0;
+  }
+  header nav.open{display:flex;}
+  header nav a{
+    margin:0;
+    padding:12px 20px;
+    border-bottom:1px solid #eee;
+    width:100%;
+    text-align:left;
+  }
+  header .langs{margin-left:auto;}
+
+  /* Hero */
+  #hero{height:auto;min-height:80vh;margin-top:55px;}
+  #hero .hero-overlay{
+    padding:25px 15px;
+    margin:15px;
+    border-radius:10px;
+  }
+  #hero .hero-overlay h1{font-size:1.5rem;margin-bottom:15px;}
+  #hero .hero-overlay p{font-size:0.95rem;line-height:1.6;margin-bottom:15px;}
+  #hero .hero-cta{padding:12px 24px;font-size:0.95rem;}
+
+  /* Hero images */
+  #hero-images{
+    flex-direction:column;
+    align-items:center;
+    gap:15px;
+    padding:25px 15px;
+  }
+  #hero-images img{max-width:100%;height:auto;}
+
+  /* Om mig */
   #om-mig .content{flex-direction:column;}
-  .plan, .service{flex:1 1 100%;}
-  .plans{flex-direction:column;align-items:center;}
-  .highlights-container{flex-direction:column;align-items:center;}
+  #om-mig img{max-width:100%;}
+
+  /* About extended */
+  .about{padding:50px 15px;}
+  .about h2{font-size:24px;}
+  .about p{font-size:15px;}
+  .about .lead{font-size:17px;}
+
+  /* Section titles */
+  .section-title{margin-bottom:30px;}
+  .section-title h2{font-size:1.8rem;}
+  .section-title p{font-size:1rem;}
+  section{padding:50px 15px;}
+
+  /* Highlights */
+  .highlights{justify-content:center;}
+  .highlight{font-size:0.9rem;padding:8px 14px;}
+
+  /* Services */
+  .service{flex:1 1 100%;}
+  .service p{font-size:1rem;}
+
+  /* Plans */
+  .plans{flex-direction:column;align-items:center;gap:20px;}
+  .plan{flex:1 1 100%;max-width:100%;width:100%;}
+
+  /* Highlights container (why choose me) */
+  .highlights-container{flex-direction:column;align-items:center;gap:20px;}
+  .highlight-card{max-width:100%;width:100%;}
+
+  /* Video */
+  .video-wrapper{margin:15px auto;}
+
+  /* Kontakt */
+  #kontakt p{font-size:0.95rem;}
+  #kontakt .socials a{font-size:1.3rem;margin:0 8px;}
+
+  /* Footer */
+  footer{padding:20px 15px;}
+  footer a{margin:0 7px;}
+
+  /* CTA button */
+  .cta-center{margin:25px 0;}
+  .cta-center a{padding:12px 24px;font-size:0.95rem;}
+}
+
+/* Extra small screens */
+@media(max-width:400px){
+  #hero .hero-overlay h1{font-size:1.25rem;}
+  #hero .hero-overlay p{font-size:0.88rem;}
+  .section-title h2{font-size:1.5rem;}
+  .plan h3{font-size:1.4rem;}
+  .plan .price{font-size:1.2rem;}
 }
 </style>
 </head>
@@ -282,13 +365,14 @@ footer a{color:#ff4d4d;margin:0 10px;}
 
 <!-- Navigation -->
 <header>
-<div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:15px 20px;flex-wrap:wrap;">
+<div class="header-inner">
+<button class="hamburger" onclick="document.querySelector('header nav').classList.toggle('open')" aria-label="Menu">&#9776;</button>
 <nav>
-<a href="#om-mig">Om mig</a>
-<a href="#tjanster">Tj&auml;nster</a>
-<a href="#priser">Priser</a>
-<a href="#online-coaching">Online Coaching</a>
-<a href="#kontakt">Kontakt</a>
+<a href="#om-mig" onclick="document.querySelector('header nav').classList.remove('open')">Om mig</a>
+<a href="#tjanster" onclick="document.querySelector('header nav').classList.remove('open')">Tj&auml;nster</a>
+<a href="#priser" onclick="document.querySelector('header nav').classList.remove('open')">Priser</a>
+<a href="#online-coaching" onclick="document.querySelector('header nav').classList.remove('open')">Online Coaching</a>
+<a href="#kontakt" onclick="document.querySelector('header nav').classList.remove('open')">Kontakt</a>
 </nav>
 <div class="langs">
 <a href="#">&#x1F1F8;&#x1F1EA;</a>
@@ -464,7 +548,9 @@ footer a{color:#ff4d4d;margin:0 10px;}
 <section id="online-coaching">
 <div class="container">
 <div class="section-title"><h2>Online Coaching</h2></div>
-<iframe src="https://player.cloudinary.com/embed/?cloud_name=dka1fbsp0&public_id=00733_gzwtl3" width="100%" height="500" allowfullscreen></iframe>
+<div class="video-wrapper">
+<iframe src="https://player.cloudinary.com/embed/?cloud_name=dka1fbsp0&public_id=00733_gzwtl3" allowfullscreen></iframe>
+</div>
 <p>Personlig 1:1-coaching f&ouml;r dig som vill bygga muskler, tappa fett och prestera b&auml;ttre &ndash; med full struktur och uppf&ouml;ljning.</p>
 <div class="cta">
 <a href="https://calendly.com/alexander-pt-adolfsson/new-meeting" target="_blank">Boka gratis konsultation</a>
