@@ -21,6 +21,91 @@ section{padding:80px 20px;}
 .section-title h2{font-size:2.5rem;color:#222;}
 .section-title p{font-size:1.2rem;color:#555;margin-top:10px;}
 
+/* Hero section */
+#hero {
+  position: relative;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0;
+  margin-top: 60px;
+}
+#hero .hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.7;
+  border-radius: 0;
+}
+#hero .hero-overlay {
+  background: rgba(0,0,0,0.6);
+  color: white;
+  padding: 40px 20px;
+  border-radius: 12px;
+  max-width: 900px;
+  text-align: center;
+  margin: 0 20px;
+}
+#hero .hero-overlay h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+#hero .hero-overlay p {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+#hero .hero-cta {
+  display: inline-block;
+  padding: 15px 30px;
+  background: #ff4d4d;
+  color: white;
+  font-weight: 700;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+#hero .hero-cta:hover {
+  opacity: 0.9;
+}
+#hero-images {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 20px;
+  background: #f9f9f9;
+}
+#hero-images img {
+  flex: 1 1 300px;
+  max-width: 400px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+@media(max-width:768px) {
+  #hero .hero-overlay h1 {
+    font-size: 1.8rem;
+  }
+  #hero .hero-overlay p {
+    font-size: 1rem;
+  }
+  #hero-images {
+    flex-direction: column;
+    align-items: center;
+  }
+  #hero-images img {
+    max-width: 100%;
+  }
+}
+
 /* Om mig */
 #om-mig{background:#f9f9f9;}
 #om-mig .content{display:flex;flex-wrap:wrap;align-items:center;gap:40px;justify-content:center;}
@@ -213,8 +298,34 @@ footer a{color:#ff4d4d;margin:0 10px;}
 </div>
 </header>
 
+<!-- Hero Section -->
+<section id="hero">
+  <img src="https://res.cloudinary.com/dka1fbsp0/image/upload/v1770748280/116793853_1720734278103001_2838411385229802706_n_1_vqxdtf.jpg"
+       alt="Alexander Adolfsson"
+       class="hero-bg">
+  <div class="hero-overlay">
+    <h1>Tr&auml;ning &auml;r inte bara n&aring;got jag g&ouml;r &ndash; det &auml;r en livsstil</h1>
+    <p>
+      Jag har byggt min kunskap genom m&aring;nga &aring;rs egen erfarenhet i gymmet, d&auml;r jag har testat, l&auml;rt mig och finslipat vad som faktiskt fungerar. Min passion &auml;r att inspirera och guida andra till att m&aring; b&auml;ttre, bli starkare och k&auml;nna sig mer sj&auml;lvs&auml;kra &ndash; b&aring;de fysiskt och mentalt.
+    </p>
+    <p>
+      Oavsett om du vill bygga muskler, g&aring; ner i vikt, komma ig&aring;ng med tr&auml;ningen eller ta n&auml;sta steg i din utveckling, finns jag h&auml;r f&ouml;r att st&ouml;tta dig hela v&auml;gen.
+    </p>
+    <a href="https://calendly.com/alexander-pt-adolfsson/new-meeting" target="_blank" class="hero-cta">
+      Boka gratis konsultation
+    </a>
+  </div>
+</section>
+
+<!-- Extra bilder under Hero -->
+<section id="hero-images">
+  <img src="https://res.cloudinary.com/dka1fbsp0/image/upload/v1770855047/11062b_f11d2809bac34baaadb2950e9d15f8a3_mv2_2_cnz5vg.avif" alt="Tr&auml;ning 1">
+  <img src="https://res.cloudinary.com/dka1fbsp0/image/upload/v1770748807/DSC00985_tohhd0.jpg" alt="Tr&auml;ning 2">
+  <img src="https://res.cloudinary.com/dka1fbsp0/image/upload/v1770748511/nedladdning_7_dn2apv.png" alt="Tr&auml;ning 3">
+</section>
+
 <!-- Om mig -->
-<section id="om-mig" style="padding-top:120px;">
+<section id="om-mig">
 <div class="container">
 <div class="section-title"><h2>Om mig &ndash; Alexander Adolfsson</h2></div>
 <div class="content">
