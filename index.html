@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alexander Adolfsson Coaching</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      color: #333;
+      line-height: 1.6;
+      background: #fff;
+    }
+
+    a {
+      text-decoration: none;
+      transition: 0.3s;
+      color: inherit;
+    }
+
+    img, video {
+      max-width: 100%;
+      border-radius: 12px;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    header nav a {
+      margin: 0 10px;
+      color: #333;
+      font-weight: 700;
+    }
+
+    header nav a:hover {
+      color: #ff4d4d;
+    }
+
+    header .langs a {
+      margin: 0 5px;
+      font-size: 1.2rem;
+    }
+
+    main {
+      padding-top: 90px;
+    }
+
+    section {
+      padding: 80px 20px;
+      scroll-margin-top: 100px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: #222;
+    }
+
+    .section-title p {
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    .top-cta {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .top-cta a {
+      display: inline-block;
+      padding: 15px 30px;
+      background: #ff4d4d;
+      color: white;
+      font-weight: 700;
+      border-radius: 8px;
+    }
+
+    #om-mig {
+      background: #f9f9f9;
+    }
+
+    #om-mig .content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+      justify-content: center;
+    }
+
+    #om-mig img {
+      flex: 1 1 300px;
+    }
+
+    #om-mig .text {
+      flex: 1 1 400px;
+      text-align: left;
+    }
+
+    .highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .highlight {
+      background: #ff4d4d;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .about {
+      padding: 80px 20px;
+      background-color: #f8f8f8;
+    }
+
+    .about .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .about h2 {
+      font-size: 32px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .about p {
+      font-size: 17px;
+      line-height: 1.7;
+      margin-bottom: 16px;
+      color: #333;
+    }
+
+    .about .lead {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .services {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: center;
+    }
+
+    .service {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      flex: 1 1 300px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .service button {
+      background: #ff4d4d;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .service button:hover {
+      opacity: 0.9;
+    }
+
+    .plans {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .plan {
+      background: #fff;
+      padding: 30px 20px;
+      border-radius: 12px;
+      flex: 1 1 250px;
+      max-width: 300px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .plan:hover {
+      transform: translateY(-5px);
+    }
+
+    .plan h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: #ff4d4d;
+    }
+
+    .plan .price {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .plan ul {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 20px;
+    }
+
+    .plan ul li {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .plan .badge {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: #ff4d4d;
+      color: #fff;
+      padding: 5px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: 12px;
+    }
+
+    .plan.popular {
+      border: 2px solid #ff4d4d;
+    }
+
+    #online-coaching {
+      background: #f9f9f9;
+      text-align: center;
+    }
+
+    #online-coaching iframe {
+      border-radius: 12px;
+      margin: 20px auto;
+    }
+
+    #online-coaching .cta a {
+      background: #ff4d4d;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-weight: 700;
+      display: inline-block;
+      margin-top: 20px;
+    }
+
+    #kontakt {
+      text-align: center;
+    }
+
+    #kontakt .socials {
+      margin-top: 15px;
+    }
+
+    #kontakt .socials a {
+      margin: 0 10px;
+      font-size: 1.5rem;
+      color: #333;
+    }
+
+    #kontakt .socials a:hover {
+      color: #ff4d4d;
+    }
+
+    #varfor-valja-mig {
+      background: #f9f9f9;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .highlights-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .highlight-card {
+      background: #fff;
+      padding: 30px 20px;
+      border-radius: 12px;
+      flex: 1 1 200px;
+      max-width: 250px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .highlight-card i {
+      font-size: 2.5rem;
+      color: #ff4d4d;
+      margin-bottom: 15px;
+    }
+
+    .highlight-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #333;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      background: #222;
+      color: white;
+    }
+
+    footer a {
+      color: #ff4d4d;
+      margin: 0 10px;
+    }
+
+    @media (max-width: 768px) {
+      #om-mig .content {
+        flex-direction: column;
+      }
+
+      .plan,
+      .service {
+        flex: 1 1 100%;
+      }
+
+      .plans {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .highlights-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:15px 20px;flex-wrap:wrap;">
+      <nav>
+        <a href="#om-mig">Om mig</a>
+        <a href="#tjanster">Tjänster</a>
+        <a href="#priser">Priser</a>
+        <a href="#online-coaching">Online Coaching</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <div class="langs">
+        <a href="#" aria-label="Svenska">🇸🇪</a>
+        <a href="#" aria-label="English">🇬🇧</a>
+        <a href="#" aria-label="Español">🇪🇸</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="top-cta">
+      <a href="https://calendly.com/alexander-pt-adolfsson/new-meeting" target="_blank" rel="noopener">Boka gratis konsultation</a>
+    </section>
+
+    <section id="om-mig">
+      <div class="container">
+        <div class="section-title"><h2>Om mig – Alexander Adolfsson</h2></div>
+        <div class="content">
+          <img src="https://res.cloudinary.com/dttivz1il/image/upload/v1770073704/83868457_1694570254052737_1432005248327611827_n_1_vkohvi.jpg" alt="Alexander Adolfsson">
+          <div class="text">
+            <p>Jag är licensierad personlig tränare och kostrådgivare med över <strong>15 års erfarenhet inom gym och fitness</strong>. Jag hjälper dig bygga hållbara vanor som ger långsiktiga resultat – utan snabba lösningar eller extrema upplägg.</p>
+            <div class="highlights">
+              <div class="highlight">Licensierad PT</div>
+              <div class="highlight">Certifierad Kostrådgivare</div>
+              <div class="highlight">15+ års erfarenhet</div>
+              <div class="highlight">Hållbara resultat</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="container">
+        <h2>Om mig</h2>
+        <p class="lead">Träning är inte bara något jag gör – det är en livsstil.</p>
+        <p>Jag har byggt min kunskap genom många års egen erfarenhet i gymmet, där jag har testat, lärt mig och finslipat vad som faktiskt fungerar i praktiken.</p>
+        <p>Min passion är att inspirera och guida andra till att må bättre, bli starkare och känna sig mer självsäkra – både fysiskt och mentalt. Jag vet vilken enorm skillnad träning kan göra i livet, och mitt mål är att hjälpa dig uppleva just det.</p>
+        <p>Oavsett om du vill bygga muskler, gå ner i vikt, komma igång med träningen eller ta nästa steg i din utveckling, finns jag här för att stötta dig hela vägen.</p>
+      </div>
+    </section>
+
+    <section id="varfor-valja-mig">
+      <div class="container">
+        <div class="section-title">
+          <h2>Varför välja mig?</h2>
+          <p>Min filosofi är att skapa hållbara resultat genom personlig anpassning och engagemang</p>
+        </div>
+        <div class="highlights-container">
+          <div class="highlight-card">
+            <i class="fas fa-star"></i>
+            <h3>15+ års erfarenhet</h3>
+          </div>
+          <div class="highlight-card">
+            <i class="fas fa-certificate"></i>
+            <h3>Licensierad PT & kostrådgivare</h3>
+          </div>
+          <div class="highlight-card">
+            <i class="fas fa-user-friends"></i>
+            <h3>Individanpassad coachning</h3>
+          </div>
+          <div class="highlight-card">
+            <i class="fas fa-unlock-alt"></i>
+            <h3>Inga bindningstider</h3>
+          </div>
+          <div class="highlight-card">
+            <i class="fas fa-comments"></i>
+            <h3>Personlig kontakt</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tjanster">
+      <div class="container">
+        <div class="section-title"><h2>PT-Online Service – Vad ingår?</h2></div>
+        <div class="services">
+          <div class="service">
+            <p>✅ Skräddarsytt kostschema</p>
+            <p>✅ Skräddarsytt träningsschema</p>
+            <p>✅ Direktchatt med svar inom 24h</p>
+            <p>✅ Instruktionsvideos till alla övningar</p>
+            <p>✅ Receptguide till alla måltider</p>
+            <p>✅ Nytt schema var 4:e vecka</p>
+            <button onclick="window.open('https://calendly.com/alexander-pt-adolfsson/new-meeting','_blank')">Boka gratis konsultation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="priser">
+      <div class="container">
+        <div class="section-title">
+          <h2>Prisplaner</h2>
+          <p>Välj den plan som bäst passar dina mål och behov</p>
+        </div>
+        <div class="plans">
+          <div class="plan">
+            <h3>Bas</h3>
+            <p class="price">1 495 kr / mån</p>
+            <ul>
+              <li>Träningsprogram</li>
+              <li>Grundläggande kostråd</li>
+              <li>App</li>
+              <li>Veckovis uppföljning</li>
+            </ul>
+            <stripe-buy-button
+              buy-button-id="buy_btn_1Sv0xwP18ebFcl3lDYg5Nd13"
+              publishable-key="pk_live_51RXrt2P18ebFcl3lwVr66GfDGlMwQ09kLaGTyAYwTb6rHoGZFP61PO01k01ISGXAO9tzDZU1aOwvNr0eR8CWq1j200I41wcyTJ">
+            </stripe-buy-button>
+          </div>
+          <div class="plan popular">
+            <h3>Standard</h3>
+            <p class="price">2 495 kr / mån</p>
+            <ul>
+              <li>Träningsprogram</li>
+              <li>Personligt kostupplägg</li>
+              <li>App</li>
+              <li>Veckovis uppföljning</li>
+              <li>Direktkontakt</li>
+            </ul>
+            <div class="badge">POPULÄR</div>
+          </div>
+          <div class="plan">
+            <h3>Premium</h3>
+            <p class="price">3 495 kr / mån</p>
+            <ul>
+              <li>Allt i Standard</li>
+              <li>Tätare uppföljning</li>
+              <li>Prioriterad support</li>
+              <li>Videosamtal</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="online-coaching">
+      <div class="container">
+        <div class="section-title"><h2>Online Coaching</h2></div>
+        <iframe src="https://player.cloudinary.com/embed/?cloud_name=dka1fbsp0&public_id=00733_gzwtl3" width="100%" height="500" allowfullscreen></iframe>
+        <p>Personlig 1:1-coaching för dig som vill bygga muskler, tappa fett och prestera bättre – med full struktur och uppföljning.</p>
+        <div class="cta">
+          <a href="https://calendly.com/alexander-pt-adolfsson/new-meeting" target="_blank" rel="noopener">Boka gratis konsultation</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="container">
+        <div class="section-title"><h2>Kontakt</h2></div>
+        <p>Email: <a href="mailto:alexander.pt.adolfsson@gmail.com">alexander.pt.adolfsson@gmail.com</a></p>
+        <p>Telefon: 073-640 50 08</p>
+        <p>Borås, Sverige</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/ptalexadolfsson/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.tiktok.com/@ptalexanderadolfsson?lang=sv-SE" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=6158393801863" target="_blank" rel="noopener"><i class="fab fa-facebook"></i></a>
+          <a href="https://www.youtube.com/@alexanderadolfsson9295" target="_blank" rel="noopener"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Alexander Adolfsson Coaching</p>
+    <div style="margin-top:10px;">
+      <a href="https://www.instagram.com/ptalexadolfsson/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.tiktok.com/@ptalexanderadolfsson?lang=sv-SE" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i></a>
+      <a href="https://www.facebook.com/profile.php?id=6158393801863" target="_blank" rel="noopener"><i class="fab fa-facebook"></i></a>
+      <a href="https://www.youtube.com/@alexanderadolfsson9295" target="_blank" rel="noopener"><i class="fab fa-youtube"></i></a>
+    </div>
+  </footer>
+
+  <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+</body>
+</html>
