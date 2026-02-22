@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alexander Adolfsson Coaching</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<style>
+* {margin:0;padding:0;box-sizing:border-box;font-family:'Roboto',sans-serif;}
+body{color:#333;line-height:1.6;background:#fff;}
+a{text-decoration:none;transition:.3s;}
+img,video{max-width:100%;border-radius:12px;}
+header{position:fixed;top:0;width:100%;z-index:100;background:rgba(255,255,255,0.95);box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+.header-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:15px 20px;}
+header nav{display:flex;align-items:center;gap:5px;}
+header nav a{margin:0 10px;color:#333;font-weight:700;}
+header nav a:hover{color:#ff4d4d;}
+header .langs a{margin:0 5px;font-size:1.2rem;}
+.hamburger{display:none;background:none;border:none;font-size:1.8rem;cursor:pointer;color:#333;padding:5px;}
+section{padding:80px 20px;}
+.container{max-width:1200px;margin:0 auto;}
+.section-title{text-align:center;margin-bottom:60px;}
+.section-title h2{font-size:2.5rem;color:#222;}
+.section-title p{font-size:1.2rem;color:#555;margin-top:10px;}
+
+/* Hero section */
+#hero {
+  position: relative;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0;
+  margin-top: 60px;
+}
+#hero .hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.7;
+  border-radius: 0;
+}
+#hero .hero-overlay {
+  background: rgba(0,0,0,0.6);
+  color: white;
+  padding: 40px 20px;
+  border-radius: 12px;
+  max-width: 900px;
+  text-align: center;
+  margin: 0 20px;
+}
+#hero .hero-overlay h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+#hero .hero-overlay p {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+#hero .hero-cta {
+  display: inline-block;
+  padding: 15px 30px;
+  background: #ff4d4d;
+  color: white;
+  font-weight: 700;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+#hero .hero-cta:hover {
+  opacity: 0.9;
+}
+#hero-images {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 20px;
+  background: #f9f9f9;
+}
+#hero-images img {
+  flex: 1 1 300px;
+  max-width: 400px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* Om mig */
+#om-mig{background:#f9f9f9;}
+#om-mig .content{display:flex;flex-wrap:wrap;align-items:center;gap:40px;justify-content:center;}
+#om-mig img{flex:1 1 300px;max-width:400px;}
+#om-mig .text{flex:1 1 400px;text-align:left;}
+
+/* About extended */
+.about {
+  padding: 80px 20px;
+  background-color: #f8f8f8;
+}
+.about .container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.about h2 {
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+.about p {
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+  color: #333;
+}
+.about .lead {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Highlights (inline) */
+.highlights{display:flex;flex-wrap:wrap;gap:15px;margin-top:20px;}
+.highlight{background:#ff4d4d;color:white;padding:10px 20px;border-radius:8px;font-weight:700;}
+
+/* Services */
+.services{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;}
+.service{background:#fff;border-radius:12px;padding:20px;flex:1 1 300px;box-shadow:0 5px 20px rgba(0,0,0,0.1);text-align:center;}
+.service p{margin-bottom:10px;font-size:1.1rem;}
+.service button{background:#ff4d4d;color:white;padding:12px 25px;border:none;border-radius:8px;font-weight:700;cursor:pointer;margin-top:15px;}
+.service button:hover{opacity:.9;}
+
+/* Pricing plans */
+.plans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  margin-top: 40px;
+}
+.plan {
+  background: #fff;
+  padding: 30px 20px;
+  border-radius: 12px;
+  flex: 1 1 250px;
+  max-width: 300px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  position: relative;
+  transition: transform 0.3s;
+}
+.plan:hover {
+  transform: translateY(-5px);
+}
+.plan h3 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  color: #ff4d4d;
+}
+.plan .price {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+.plan ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+}
+.plan ul li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+.plan .badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #ff4d4d;
+  color: #fff;
+  padding: 5px 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: 12px;
+}
+.plan.popular {
+  border: 2px solid #ff4d4d;
+}
+
+/* Varfor valja mig */
+#varfor-valja-mig {
+  background: #f9f9f9;
+  padding: 80px 20px;
+  text-align: center;
+}
+#varfor-valja-mig .section-title h2 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: #222;
+}
+#varfor-valja-mig .section-title p {
+  font-size: 1.2rem;
+  margin-bottom: 50px;
+  color: #555;
+}
+.highlights-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+.highlight-card {
+  background: #fff;
+  padding: 30px 20px;
+  border-radius: 12px;
+  flex: 1 1 200px;
+  max-width: 250px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+.highlight-card:hover {
+  transform: translateY(-5px);
+}
+.highlight-card i {
+  font-size: 2.5rem;
+  color: #ff4d4d;
+  margin-bottom: 15px;
+}
+.highlight-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #333;
+}
+
+/* Online coaching */
+#online-coaching{background:#f9f9f9;text-align:center;}
+.video-wrapper{position:relative;width:100%;max-width:900px;margin:20px auto;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;}
+.video-wrapper iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:12px;}
+#online-coaching p{font-size:1.1rem;color:#555;max-width:700px;margin:20px auto 0;}
+#online-coaching .cta a{background:#ff4d4d;color:white;padding:15px 30px;border-radius:8px;font-weight:700;display:inline-block;margin-top:20px;}
+#online-coaching .cta a:hover{opacity:.9;}
+
+/* CTA button */
+.cta-center{text-align:center;margin:40px 0;}
+.cta-center a{display:inline-block;padding:15px 30px;background:#ff4d4d;color:white;font-weight:700;border-radius:8px;text-decoration:none;transition:0.3s;}
+.cta-center a:hover{opacity:.9;}
+
+/* Kontakt */
+#kontakt{text-align:center;}
+#kontakt .socials{margin-top:15px;}
+#kontakt .socials a{margin:0 10px;font-size:1.5rem;color:#333;}
+#kontakt .socials a:hover{color:#ff4d4d;}
+
+/* Footer */
+footer{text-align:center;padding:30px 20px;background:#222;color:white;}
+footer a{color:#ff4d4d;margin:0 10px;}
+
+/* Mobile: small screens */
+@media(max-width:768px){
+  /* Hamburger menu */
+  .hamburger{display:block;}
+  header nav{
+    display:none;
+    flex-direction:column;
+    position:absolute;
+    top:100%;
+    left:0;
+    width:100%;
+    background:rgba(255,255,255,0.98);
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    padding:10px 0;
+  }
+  header nav.open{display:flex;}
+  header nav a{
+    margin:0;
+    padding:12px 20px;
+    border-bottom:1px solid #eee;
+    width:100%;
+    text-align:left;
+  }
+  header .langs{margin-left:auto;}
+
+  /* Hero */
+  #hero{height:auto;min-height:80vh;margin-top:55px;}
+  #hero .hero-overlay{
+    padding:25px 15px;
+    margin:15px;
+    border-radius:10px;
+  }
+  #hero .hero-overlay h1{font-size:1.5rem;margin-bottom:15px;}
+  #hero .hero-overlay p{font-size:0.95rem;line-height:1.6;margin-bottom:15px;}
+  #hero .hero-cta{padding:12px 24px;font-size:0.95rem;}
+
+  /* Hero images */
+  #hero-images{
+    flex-direction:column;
+    align-items:center;
+    gap:15px;
+    padding:25px 15px;
+  }
+  #hero-images img{max-width:100%;height:auto;}
+
+  /* Om mig */
+  #om-mig .content{flex-direction:column;}
+  #om-mig img{max-width:100%;}
+
+  /* About extended */
+  .about{padding:50px 15px;}
+  .about h2{font-size:24px;}
+  .about p{font-size:15px;}
+  .about .lead{font-size:17px;}
+
+  /* Section titles */
+  .section-title{margin-bottom:30px;}
+  .section-title h2{font-size:1.8rem;}
+  .section-title p{font-size:1rem;}
+  section{padding:50px 15px;}
+
+  /* Highlights */
+  .highlights{justify-content:center;}
+  .highlight{font-size:0.9rem;padding:8px 14px;}
+
+  /* Services */
+  .service{flex:1 1 100%;}
+  .service p{font-size:1rem;}
+
+  /* Plans */
+  .plans{flex-direction:column;align-items:center;gap:20px;}
+  .plan{flex:1 1 100%;max-width:100%;width:100%;}
+
+  /* Highlights container (why choose me) */
+  .highlights-container{flex-direction:column;align-items:center;gap:20px;}
+  .highlight-card{max-width:100%;width:100%;}
+
+  /* Video */
+  .video-wrapper{margin:15px auto;}
+
+  /* Kontakt */
+  #kontakt p{font-size:0.95rem;}
+  #kontakt .socials a{font-size:1.3rem;margin:0 8px;}
+
+  /* Footer */
+  footer{padding:20px 15px;}
+  footer a{margin:0 7px;}
+
+  /* CTA button */
+  .cta-center{margin:25px 0;}
+  .cta-center a{padding:12px 24px;font-size:0.95rem;}
+}
+
+/* Extra small screens */
+@media(max-width:400px){
+  #hero .hero-overlay h1{font-size:1.25rem;}
+  #hero .hero-overlay p{font-size:0.88rem;}
+  .section-title h2{font-size:1.5rem;}
+  .plan h3{font-size:1.4rem;}
+  .plan .price{font-size:1.2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<header>
+<div class="header-inner">
+<button class="hamburger" onclick="document.querySelector('header nav').classList.toggle('open')" aria-label="Menu">&#9776;</button>
+<nav>
+<a href="#om-mig" onclick="document.querySelector('header nav').classList.remove('open')">Om mig</a>
+<a href="#tjanster" onclick="document.querySelector('header nav').classList.remove('open')">Tj&auml;nster</a>
+<a href="#priser" onclick="document.querySelector('header nav').classList.remove('open')">Priser</a>
+<a href="#online-coaching" onclick="document.querySelector('header nav').classList.remove('open')">Online Coaching</a>
+<a href="#kontakt" onclick="document.querySelector('header nav').classList.remove('open')">Kontakt</a>
+</nav>
+<div class="langs">
+<a href="#">&#x1F1F8;&#x1F1EA;</a>
+<a href="#">&#x1F1EC;&#x1F1E7;</a>
+<a href="#">&#x1F1EA;&#x1F1F8;</a>
+</div>
+</div>
+</header>
+
+<!-- Hero Section -->
+<section id="hero">
+  <img src="https://res.cloudinary.com/dka1fbsp0/image/upload/v1770748280/116793853_1720734278103001_2838411385229802706_n_1_vqxdtf.jpg"
+       alt="Alexander Adolfsson"
+       class="hero-bg">
+  <div class="hero-overlay">
+    <h1>Tr&auml;ning &auml;r inte bara n&aring;got jag g&ouml;r &ndash; det &auml;r en livsstil</h1>
+    <p>
+      Jag har byggt min kunskap genom m&aring;nga &aring;rs egen erfarenhet i gymmet, d&auml;r jag har testat, l&auml;rt mig och finslipat vad som faktiskt fungerar. Min passion &auml;r att inspirera och guida andra till att m&aring; b&auml;ttre, bli starkare och k&auml;nna sig mer sj&auml;lvs&auml;kra &ndash; b&aring;de fysiskt och mentalt.
+    </p>
+    <p>
+      Oavsett om du vill bygga muskler, g&aring; ner i vikt, komma ig&aring;ng med tr&auml;ningen eller ta n&auml;sta steg i din utveckling, finns jag h&auml;r f&ouml;r att st&ouml;tta dig hela v&auml;gen.
+    </p>
+    <a href="https://calendly.com/alexander-pt-adolfsson/new-meeting" target="_blank" class="hero-cta">
+      Boka gratis konsultation
+    </a>
+  </div>
+</section>
+
+<!-- Extra bilder under Hero -->
+<section id="hero-images">
+  <img src="https://res.cloudinary.com/dka1fbsp0/image/upload/v1770855047/11062b_f11d2809bac34baaadb2950e9d15f8a3_mv2_2_cnz5vg.avif" alt="Tr&auml;ning 1">
+  <img src="https://res.cloudinary.com/dka1fbsp0/image/upload/v1770748807/DSC00985_tohhd0.jpg" alt="Tr&auml;ning 2">
+  <img src="https://res.cloudinary.com/dka1fbsp0/image/upload/v1770748511/nedladdning_7_dn2apv.png" alt="Tr&auml;ning 3">
+</section>
+
+<!-- Om mig -->
+<section id="om-mig">
+<div class="container">
+<div class="section-title"><h2>Om mig &ndash; Alexander Adolfsson</h2></div>
+<div class="content">
+<img src="https://res.cloudinary.com/dttivz1il/image/upload/v1770073704/83868457_1694570254052737_1432005248327611827_n_1_vkohvi.jpg" alt="Alexander Adolfsson">
+<div class="text">
+<p>Jag &auml;r licensierad personlig tr&auml;nare och kostr&aring;dgivare med &ouml;ver <strong>15 &aring;rs erfarenhet inom gym och fitness</strong>. Jag hj&auml;lper dig bygga h&aring;llbara vanor som ger l&aring;ngsiktiga resultat &ndash; utan snabba l&ouml;sningar eller extrema uppl&auml;gg.</p>
+<div class="highlights">
+<div class="highlight">Licensierad PT</div>
+<div class="highlight">Certifierad Kostr&aring;dgivare</div>
+<div class="highlight">15+ &aring;rs erfarenhet</div>
+<div class="highlight">H&aring;llbara resultat</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- About extended -->
+<section class="about">
+<div class="container">
+<h2>Om mig</h2>
+<p class="lead">Tr&auml;ning &auml;r inte bara n&aring;got jag g&ouml;r &ndash; det &auml;r en livsstil.</p>
+<p>Jag har byggt min kunskap genom m&aring;nga &aring;rs egen erfarenhet i gymmet, d&auml;r jag har testat, l&auml;rt mig och finslipat vad som faktiskt fungerar i praktiken.</p>
+<p>Min passion &auml;r att inspirera och guida andra till att m&aring; b&auml;ttre, bli starkare och k&auml;nna sig mer sj&auml;lvs&auml;kra &ndash; b&aring;de fysiskt och mentalt. Jag vet vilken enorm skillnad tr&auml;ning kan g&ouml;ra i livet, och mitt m&aring;l &auml;r att hj&auml;lpa dig uppleva just det.</p>
+<p>Oavsett om du vill bygga muskler, g&aring; ner i vikt, komma ig&aring;ng med tr&auml;ningen eller ta n&auml;sta steg i din utveckling, finns jag h&auml;r f&ouml;r att st&ouml;tta dig hela v&auml;gen.</p>
+</div>
+</section>
+
+<!-- Varfor valja mig -->
+<section id="varfor-valja-mig">
+<div class="container">
+<div class="section-title">
+<h2>Varf&ouml;r v&auml;lja mig?</h2>
+<p>Min filosofi &auml;r att skapa h&aring;llbara resultat genom personlig anpassning och engagemang</p>
+</div>
+<div class="highlights-container">
+<div class="highlight-card">
+<i class="fas fa-star"></i>
+<h3>15+ &aring;rs erfarenhet</h3>
+</div>
+<div class="highlight-card">
+<i class="fas fa-certificate"></i>
+<h3>Licensierad PT &amp; kostr&aring;dgivare</h3>
+</div>
+<div class="highlight-card">
+<i class="fas fa-user-friends"></i>
+<h3>Individanpassad coachning</h3>
+</div>
+<div class="highlight-card">
+<i class="fas fa-unlock-alt"></i>
+<h3>Inga bindningstider</h3>
+</div>
+<div class="highlight-card">
+<i class="fas fa-comments"></i>
+<h3>Personlig kontakt</h3>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PT-Online Service -->
+<section id="tjanster">
+<div class="container">
+<div class="section-title"><h2>PT-Online Service &ndash; Vad ing&aring;r?</h2></div>
+<div class="services">
+<div class="service">
+<p>&#x2705; Skr&auml;ddarsytt kostschema</p>
+<p>&#x2705; Skr&auml;ddarsytt tr&auml;ningsschema</p>
+<p>&#x2705; Direktchatt med svar inom 24h</p>
+<p>&#x2705; Instruktionsvideos till alla &ouml;vningar</p>
+<p>&#x2705; Receptguide till alla m&aring;ltider</p>
+<p>&#x2705; Nytt schema var 4:e vecka</p>
+<button onclick="window.open('https://calendly.com/alexander-pt-adolfsson/new-meeting','_blank')">Boka gratis konsultation</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<div class="cta-center">
+<a href="https://calendly.com/alexander-pt-adolfsson/new-meeting" target="_blank">Boka gratis konsultation</a>
+</div>
+
+<!-- Prisplaner -->
+<section id="priser">
+<div class="container">
+<div class="section-title">
+<h2>Prisplaner</h2>
+<p>V&auml;lj den plan som b&auml;st passar dina m&aring;l och behov</p>
+</div>
+<div class="plans">
+<!-- Bas -->
+<div class="plan">
+<h3>Bas</h3>
+<p class="price">1 495 kr / m&aring;n</p>
+<ul>
+<li>Tr&auml;ningsprogram</li>
+<li>Grundl&auml;ggande kostr&aring;d</li>
+<li>App</li>
+<li>Veckovis uppf&ouml;ljning</li>
+</ul>
+<stripe-buy-button buy-button-id="buy_btn_1Sv0xwP18ebFcl3lDYg5Nd13" publishable-key="pk_live_51RXrt2P18ebFcl3lwVr66GfDGlMwQ09kLaGTyAYwTb6rHoGZFP61PO01k01ISGXAO9tzDZU1aOwvNr0eR8CWq1j200I41wcyTJ"></stripe-buy-button>
+</div>
+
+<!-- Standard -->
+<div class="plan popular">
+<h3>Standard</h3>
+<p class="price">2 495 kr / m&aring;n</p>
+<ul>
+<li>Tr&auml;ningsprogram</li>
+<li>Personligt kostuppl&auml;gg</li>
+<li>App</li>
+<li>Veckovis uppf&ouml;ljning</li>
+<li>Direktkontakt</li>
+</ul>
+<div class="badge">POPUL&Auml;R</div>
+</div>
+
+<!-- Premium -->
+<div class="plan">
+<h3>Premium</h3>
+<p class="price">3 495 kr / m&aring;n</p>
+<ul>
+<li>Allt i Standard</li>
+<li>T&auml;tare uppf&ouml;ljning</li>
+<li>Prioriterad support</li>
+<li>Videosamtal</li>
+</ul>
+</div>
+</div>
+</div>
+<script async src="https://js.stripe.com/v3/buy-button.js"></script>
+</section>
+
+<!-- Online Coaching -->
+<section id="online-coaching">
+<div class="container">
+<div class="section-title"><h2>Online Coaching</h2></div>
+<div class="video-wrapper">
+<iframe src="https://player.cloudinary.com/embed/?cloud_name=dka1fbsp0&public_id=00733_gzwtl3" allowfullscreen></iframe>
+</div>
+<p>Personlig 1:1-coaching f&ouml;r dig som vill bygga muskler, tappa fett och prestera b&auml;ttre &ndash; med full struktur och uppf&ouml;ljning.</p>
+<div class="cta">
+<a href="https://calendly.com/alexander-pt-adolfsson/new-meeting" target="_blank">Boka gratis konsultation</a>
+</div>
+</div>
+</section>
+
+<!-- Kontakt -->
+<section id="kontakt">
+<div class="container">
+<div class="section-title"><h2>Kontakt</h2></div>
+<p>Email: <a href="mailto:alexander.pt.adolfsson@gmail.com">alexander.pt.adolfsson@gmail.com</a></p>
+<p>Telefon: 073-640 50 08</p>
+<p>Bor&aring;s, Sverige</p>
+<div class="socials">
+<a href="https://www.instagram.com/ptalexadolfsson/" target="_blank"><i class="fab fa-instagram"></i></a>
+<a href="https://www.tiktok.com/@ptalexanderadolfsson?lang=sv-SE" target="_blank"><i class="fab fa-tiktok"></i></a>
+<a href="https://www.facebook.com/profile.php?id=6158393801863" target="_blank"><i class="fab fa-facebook"></i></a>
+<a href="https://www.youtube.com/@alexanderadolfsson9295" target="_blank"><i class="fab fa-youtube"></i></a>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer>
+<p>&copy; 2026 Alexander Adolfsson Coaching</p>
+<div style="margin-top:10px;">
+<a href="https://www.instagram.com/ptalexadolfsson/" target="_blank"><i class="fab fa-instagram"></i></a>
+<a href="https://www.tiktok.com/@ptalexanderadolfsson?lang=sv-SE" target="_blank"><i class="fab fa-tiktok"></i></a>
+<a href="https://www.facebook.com/profile.php?id=6158393801863" target="_blank"><i class="fab fa-facebook"></i></a>
+<a href="https://www.youtube.com/@alexanderadolfsson9295" target="_blank"><i class="fab fa-youtube"></i></a>
+</div>
+</footer>
+
+</body>
+</html>
